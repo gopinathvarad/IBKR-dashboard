@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atlas | IBKR Portfolio Intelligence</title>
+  <style>
+    :root{color-scheme:dark;--bg:#050812;--panel:rgba(15,23,42,.76);--line:#1e293b;--muted:#8290a8;--text:#dbe6f5;--white:#f8fafc;--sky:#38bdf8;--cyan:#22d3ee;--green:#34d399;--red:#fb7185;--amber:#fbbf24;--violet:#a78bfa}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 70% -10%,#102b49 0,transparent 60%),linear-gradient(160deg,#090f1e,#03050b 68%);color:var(--text);font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.shell{max-width:1540px;margin:auto;padding:22px 28px 44px}.header{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+    .eyebrow{color:var(--sky);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}.brand h1{margin:5px 0 0;color:var(--white);font-size:25px;letter-spacing:-.03em}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}.status-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.pill,.button,.input{border:1px solid #29364d;background:#101829;color:var(--text);border-radius:10px;padding:9px 12px}.pill{border-radius:999px;font-size:12px;max-width:510px}.button:hover{border-color:var(--sky)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--red);box-shadow:0 0 12px currentColor}.dot.on{background:var(--green);color:var(--green)}
+    .readonly{color:#a5f3fc;border-color:#155e75;background:#08334455}.tabs{display:flex;gap:6px;margin:20px 0;overflow:auto}.tab{padding:10px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted)}.tab.active{background:#0c4a6e55;border-color:#0e7490;color:#e0f2fe}.panel-page{display:none}.panel-page.active{display:block}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.returns{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px}.split{grid-template-columns:minmax(320px,.85fr) minmax(420px,1.15fr);margin-top:16px}.chart-grid{grid-template-columns:1fr 1fr}.card{border:1px solid #ffffff16;background:var(--panel);border-radius:16px;padding:19px;box-shadow:0 20px 45px #0004;backdrop-filter:blur(14px)}
+    .label{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.metric{margin-top:12px;color:var(--white);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.025em}.small{color:var(--muted);font-size:11px;margin-top:7px;line-height:1.45}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.section-head h2{font-size:15px;color:var(--white);margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.source{color:#64748b;font-size:10px;text-align:right}.donut-wrap{min-height:310px;display:grid;grid-template-columns:190px 1fr;align-items:center;gap:24px}.donut{width:180px;height:180px;border-radius:50%;position:relative;background:#172033}.donut:after{content:"Exposure";position:absolute;inset:31px;border-radius:50%;background:#0c1424;display:grid;place-items:center;color:#94a3b8;font-size:12px}.legend{display:grid;gap:12px}.legend-row{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:9px}.swatch{width:8px;height:8px;border-radius:50%}.num{font-variant-numeric:tabular-nums}.bars{display:grid;gap:16px}.bar-row-top{display:flex;justify-content:space-between;margin-bottom:6px}.track{height:6px;background:#1c273a;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:99px}.empty{min-height:220px;display:grid;place-items:center;text-align:center;color:var(--muted);line-height:1.6;padding:30px}
+    .table-card{padding:0;overflow:hidden}.table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px;border-bottom:1px solid var(--line)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:940px}th,td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-size:10px;color:#718096;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;background:#0a1120}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}tbody tr:hover{background:#ffffff06}.ticker{font-weight:700;color:var(--white)}.sub{font-size:10px;color:#64748b;margin-top:3px}.input{outline:none}.input:focus{border-color:var(--sky)}
+    .analysis{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.analysis .section-head{margin:0;flex:1}.chart{height:340px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.axis{stroke:#273449;stroke-width:1}.axis-label{fill:#718096;font-size:10px}.line{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.chart-legend{display:flex;gap:15px;color:var(--muted);font-size:11px}.legend-line{width:18px;height:2px;display:inline-block;vertical-align:middle;margin-right:5px}.note{margin-top:14px;padding:11px 13px;border:1px solid #334155;border-radius:9px;color:#94a3b8;background:#0b1220;font-size:11px;line-height:1.5}.md-status{margin-top:10px;color:#94a3b8;font-size:11px}.fresh{color:var(--green)}.warn{color:var(--amber)}
+    @media(max-width:1100px){.kpis,.returns{grid-template-columns:repeat(3,1fr)}.split,.chart-grid{grid-template-columns:1fr}}@media(max-width:700px){.shell{padding:16px}.header{align-items:flex-start;flex-direction:column}.status-wrap{justify-content:flex-start}.kpis,.returns{grid-template-columns:1fr 1fr}.donut-wrap{grid-template-columns:1fr;justify-items:center}.legend{width:100%}.chart{height:290px}}@media(max-width:440px){.kpis,.returns{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <div class="brand"><div class="eyebrow">Portfolio intelligence · IBKR</div><h1>Atlas Dashboard</h1><p>Private, local and strictly read-only</p></div>
+    <div class="status-wrap"><span class="pill readonly">READ-ONLY · no trading capability</span><span id="marketStatus" class="pill">Market data waiting</span><span id="connection" class="pill"><span class="dot"></span>Connecting…</span><button class="button" onclick="loadDashboard()">Refresh</button></div>
+  </header>
+  <nav class="tabs" aria-label="Dashboard sections">
+    <button class="tab active" data-tab="overview">Portfolio overview</button>
+    <button class="tab" data-tab="positions">Live positions</button>
+    <button class="tab" data-tab="performance">Performance &amp; volatility</button>
+  </nav>
+
+  <section id="overview" class="panel-page active">
+    <div id="kpis" class="grid kpis"></div>
+    <div id="returnCards" class="grid returns"></div>
+    <div class="grid split">
+      <article class="card"><div class="section-head"><div><h2>Sector allocation</h2><p>Absolute market-value exposure</p></div><span class="source">IBKR contract details<br>30-day local cache</span></div><div id="allocation"></div></article>
+      <article class="card"><div class="section-head"><div><h2>Portfolio composition</h2><p>Largest current holdings</p></div><span id="asOf" class="source"></span></div><div id="holdingBars" class="bars"></div></article>
+    </div>
+  </section>
+
+  <section id="positions" class="panel-page card table-card">
+    <div class="table-toolbar"><div class="section-head"><div><h2>Open positions</h2><p>IBKR account updates plus bounded quote subscriptions</p></div></div><input id="positionSearch" class="input" placeholder="Filter ticker…" aria-label="Filter ticker"></div>
+    <div class="table-wrap"><table><thead><tr><th data-key="symbol">Ticker ↕</th><th data-key="sector">Sector ↕</th><th data-key="quantity">Quantity ↕</th><th data-key="average_cost">Average cost ↕</th><th data-key="market_price">Market price ↕</th><th data-key="daily_pnl">Daily P&amp;L ↕</th><th data-key="total_return_pct">Total return ↕</th></tr></thead><tbody id="positionsTable"></tbody></table></div>
+  </section>
+
+  <section id="performance" class="panel-page">
+    <article class="card analysis"><div class="section-head"><div><h2>Historical analytics</h2><p>Daily account NAV is retained locally; instrument volatility is cached and paced.</p></div></div><input id="performanceSymbol" class="input" value="SPY" maxlength="12" aria-label="Ticker"><button class="button" onclick="loadPerformance()">Analyze</button></article>
+    <div class="grid chart-grid" style="margin-top:16px">
+      <article class="card"><div class="section-head"><div><h2>Portfolio equity curve</h2><p id="coverage">Waiting for daily observations</p></div></div><div id="equityChart" class="chart"></div></article>
+      <article class="card"><div class="section-head"><div><h2>Volatility regime</h2><p id="volatilitySubtitle">20-day annualized historical volatility</p></div><span id="performanceMessage" class="source"></span></div><div id="volatilityLegend" class="chart-legend"></div><div id="volatilityChart" class="chart"></div></article>
+    </div>
+    <div class="note">Return methodology: simple change in the account's daily Net Liquidation value. Deposits, withdrawals and transfers can change these figures; the TWS socket API does not provide a PortfolioAnalyst cash-flow-adjusted history.</div>
+  </section>
+</main>
+<script>
+  const COLORS=['#38bdf8','#a78bfa','#2dd4bf','#fbbf24','#f472b6','#60a5fa','#fb7185'];
+  let dashboard={positions:[],kpis:{},allocation:[],performance:{returns:{periods:{}}}};
+  let sort={key:'symbol',direction:1};
+  const el=id=>document.getElementById(id);
+  const esc=value=>String(value??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const money=(v,c='USD')=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(v||0));
+  const signed=(v,c='USD')=>`${Number(v)>=0?'+':''}${money(v,c)}`;
+  const tone=v=>Number(v)>=0?'positive':'negative';
+  const pct=v=>v==null?'—':`${Number(v)>=0?'+':''}${(Number(v)*100).toFixed(2)}%`;
+
+  document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(item=>item.classList.toggle('active',item===button));
+    document.querySelectorAll('.panel-page').forEach(item=>item.classList.toggle('active',item.id===button.dataset.tab));
+    if(button.dataset.tab==='performance') loadPerformance();
+  }));
+
+  async function request(url){const response=await fetch(url);const body=await response.json();if(!response.ok)throw new Error(body.detail||'Request failed');return body}
+  async function loadDashboard(){
+    try{dashboard=await request('/api/dashboard');renderDashboard()}
+    catch(error){el('connection').innerHTML='<span class="dot"></span>Local service unavailable'}
+  }
+  function renderDashboard(){
+    const k=dashboard.kpis||{},c=k.currency||'USD',connected=dashboard.connection?.connected;
+    el('connection').innerHTML=`<span class="dot ${connected?'on':''}"></span>${esc(connected?'TWS / Gateway connected':dashboard.connection?.message||'Disconnected')}`;
+    const md=dashboard.market_data||{};el('marketStatus').textContent=md.message||'Market data waiting';el('marketStatus').className=`pill ${md.status==='live'?'fresh':md.status==='permission_required'||md.status==='paced'?'warn':''}`;
+    el('asOf').textContent=`Dashboard refresh: ${dashboard.refresh_seconds||5}s\n${new Date(dashboard.as_of).toLocaleTimeString()}`;
+    const cards=[['Net liquidation',k.net_liquidation,'Account value',''],['Realized P&L',k.realized_pnl,'IBKR account summary',tone(k.realized_pnl)],['Unrealized P&L',k.unrealized_pnl,'Current holdings',tone(k.unrealized_pnl)],['Available funds',k.available_funds,'Available capacity',''],['Buying power',k.buying_power,'Current purchasing capacity','']];
+    el('kpis').innerHTML=cards.map(([label,value,sub,color])=>`<article class="card"><div class="label">${label}</div><div class="metric ${color}">${label.includes('P&L')?signed(value,c):money(value,c)}</div><div class="small">${sub}</div></article>`).join('');
+    renderReturns(dashboard.performance?.returns);
+    renderAllocation();renderHoldings();renderPositions();
+  }
+  function renderReturns(summary={}){
+    const periods=summary?.periods||{},coverage=summary?.coverage||{};
+    const items=[['1 day','one_day'],['1 month','one_month'],['Month to date','month_to_date'],['Year to date','year_to_date'],['1 year','one_year']];
+    el('returnCards').innerHTML=items.map(([label,key])=>{const value=periods[key];return `<article class="card"><div class="label">${label} return</div><div class="metric ${value==null?'':tone(value)}">${pct(value)}</div><div class="small">${value==null?'Collecting history':`${coverage.observations} daily observations`}</div></article>`}).join('');
+    if(el('coverage'))el('coverage').textContent=coverage.start?`${coverage.start} to ${coverage.end} · ${coverage.observations} daily observations`:'Waiting for the first valid Net Liquidation observation';
+  }
+  function renderAllocation(){
+    const rows=(dashboard.allocation||[]).filter(row=>Number(row.value)>0),total=rows.reduce((sum,row)=>sum+Number(row.value),0);
+    if(!rows.length){el('allocation').innerHTML='<div class="empty">No held positions to classify.<br>Sector details will populate automatically after a stock position appears.</div>';return}
+    let cursor=0;const stops=rows.map((row,index)=>{const start=cursor;cursor+=Number(row.value)/total*100;return `${COLORS[index%COLORS.length]} ${start}% ${cursor}%`});
+    const legend=rows.map((row,index)=>`<div class="legend-row"><span class="swatch" style="background:${COLORS[index%COLORS.length]}"></span><span>${esc(row.label)}</span><span class="num">${(Number(row.value)/total*100).toFixed(1)}%</span></div>`).join('');
+    el('allocation').innerHTML=`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops.join(',')})"></div><div class="legend">${legend}</div></div>`;
+  }
+  function renderHoldings(){
+    const c=dashboard.kpis?.currency||'USD',rows=[...(dashboard.positions||[])].sort((a,b)=>Math.abs(b.market_value)-Math.abs(a.market_value)).slice(0,7),total=rows.reduce((sum,row)=>sum+Math.abs(row.market_value),0);
+    el('holdingBars').innerHTML=rows.length?rows.map(row=>`<div><div class="bar-row-top"><span><b>${esc(row.symbol)}</b> <span class="small">${esc(row.sector)}</span></span><span class="num">${money(row.market_value,c)}</span></div><div class="track"><div class="fill" style="width:${total?Math.abs(row.market_value)/total*100:0}%"></div></div></div>`).join(''):'<div class="empty">No positions currently held.<br>New purchases made in TWS will appear automatically.</div>';
+  }
+  function renderPositions(){
+    const c=dashboard.kpis?.currency||'USD',query=el('positionSearch').value.toUpperCase();
+    const rows=(dashboard.positions||[]).filter(row=>String(row.symbol).toUpperCase().includes(query)).sort((a,b)=>{const av=a[sort.key],bv=b[sort.key];return(typeof av==='number'?av-bv:String(av).localeCompare(String(bv)))*sort.direction});
+    el('positionsTable').innerHTML=rows.length?rows.map(row=>`<tr><td><div class="ticker">${esc(row.symbol)}</div><div class="sub">${esc(row.asset_class)}</div></td><td><div>${esc(row.sector)}</div><div class="sub">${row.sector_source?.includes('fallback')?'Asset-class fallback':'IBKR classified'}</div></td><td class="num">${Number(row.quantity).toLocaleString()}</td><td class="num">${money(row.average_cost,c)}</td><td class="num">${money(row.market_price,c)}</td><td class="num ${tone(row.daily_pnl)}">${signed(row.daily_pnl,c)}</td><td class="num ${tone(row.total_return_pct)}">${Number(row.total_return_pct).toFixed(2)}%</td></tr>`).join(''):'<tr><td colspan="7"><div class="empty">No matching open positions.</div></td></tr>';
+  }
+  function lineChart(target,series,{prefix='',suffix=''}={}){
+    const host=el(target),all=series.flatMap(item=>item.values).filter(point=>Number.isFinite(Number(point.value)));
+    if(!all.length){host.innerHTML='<div class="empty">Not enough data to draw this chart yet.</div>';return}
+    const W=900,H=315,p={l:65,r:20,t:20,b:38},min=Math.min(...all.map(x=>Number(x.value))),max=Math.max(...all.map(x=>Number(x.value))),span=max-min||1;
+    const times=all.map(x=>new Date(x.time).getTime()).filter(Number.isFinite),t0=Math.min(...times),t1=Math.max(...times),tspan=t1-t0||1;
+    const x=t=>p.l+(new Date(t).getTime()-t0)/tspan*(W-p.l-p.r),y=v=>p.t+(max-Number(v))/span*(H-p.t-p.b);
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img"><title>Time series chart</title>`;
+    for(let i=0;i<5;i++){const value=max-span*i/4,yy=y(value);svg+=`<line class="axis" x1="${p.l}" y1="${yy}" x2="${W-p.r}" y2="${yy}"/><text class="axis-label" x="${p.l-8}" y="${yy+4}" text-anchor="end">${esc(prefix)}${Math.abs(value)>=1000?Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(value):value.toFixed(1)}${esc(suffix)}</text>`}
+    series.forEach(item=>{const values=item.values.filter(point=>Number.isFinite(Number(point.value))),path=values.map((point,index)=>`${index?'L':'M'}${x(point.time).toFixed(1)},${y(point.value).toFixed(1)}`).join(' ');svg+=`<path class="line" d="${path}" stroke="${item.color}" ${item.dashed?'stroke-dasharray="7 7"':''}/>`});
+    const start=new Date(t0).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'2-digit'}),end=new Date(t1).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'2-digit'});svg+=`<text class="axis-label" x="${p.l}" y="${H-8}">${esc(start)}</text><text class="axis-label" x="${W-p.r}" y="${H-8}" text-anchor="end">${esc(end)}</text></svg>`;host.innerHTML=svg;
+  }
+  async function loadPerformance(){
+    const symbol=(el('performanceSymbol').value||'SPY').toUpperCase();el('performanceMessage').textContent='Loading…';
+    try{const data=await request(`/api/performance?symbol=${encodeURIComponent(symbol)}`);renderReturns(data.returns);lineChart('equityChart',[{name:'Portfolio NAV',color:COLORS[0],values:(data.equity_curve||[]).map(row=>({time:row.time,value:row.value}))}],{prefix:'$'});const vol=(data.volatility||[]).map(row=>({time:row.time,value:row.hv})),series=[{name:'20D HV',color:COLORS[1],values:vol}];if(data.implied_volatility&&vol.length)series.push({name:'Live IV',color:COLORS[3],dashed:true,values:vol.map(row=>({time:row.time,value:data.implied_volatility}))});lineChart('volatilityChart',series,{suffix:'%'});el('volatilityLegend').innerHTML=series.map(item=>`<span><i class="legend-line" style="background:${item.color}"></i>${item.name}</span>`).join('');el('volatilitySubtitle').textContent=data.iv_available?`Live model IV vs 20-day HV · HV percentile ${data.hv_percentile?.toFixed(0)??'—'}%`:'20-day HV · live IV requires the relevant IBKR market-data entitlement';el('performanceMessage').textContent=data.message||`${esc(data.symbol)} · local cache`}
+    catch(error){el('performanceMessage').textContent=error.message}
+  }
+  el('positionSearch').addEventListener('input',renderPositions);document.querySelectorAll('th[data-key]').forEach(head=>head.addEventListener('click',()=>{sort={key:head.dataset.key,direction:sort.key===head.dataset.key?-sort.direction:1};renderPositions()}));
+  loadDashboard();setInterval(loadDashboard,5000);
+</script>
+</body>
+</html>
