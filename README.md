@@ -56,6 +56,31 @@ open "dist/Atlas Portfolio.app"
 
 The local cache and backend log are stored in `~/Library/Application Support/AtlasPortfolio/`.
 
+## Optional IBKR Flex statement access
+
+Flex adds read-only statement data without exposing its credential to the browser. In IBKR Portal, create an Activity Flex Query that includes **Open Positions**, **Cash Report**, **NAV Summary in Base**, **Realized/Unrealized Performance Summary in Base**, **Trades**, and **Cash Transactions**. Enable Flex Web Service, then copy the generated token and Query ID.
+
+For source development, create a private `.env` beside `app.py`:
+
+```bash
+cp .env.example .env
+chmod 600 .env
+```
+
+Replace both placeholders in `.env`. The file is ignored by Git. For the packaged macOS app, put the same private file at:
+
+```text
+~/Library/Application Support/AtlasPortfolio/.env
+```
+
+With the local server running, the normalized statement is available only from the same Mac:
+
+```bash
+curl http://127.0.0.1:8000/api/flex/portfolio
+```
+
+The JSON contains holdings, cash balances, account value, profit/loss, trades, dividends, source freshness, section availability, and cache state. It deliberately omits the Flex token and IBKR account identifiers. Flex is asynchronous statement reporting rather than streaming market data, so the endpoint caches successful reports for 15 minutes by default. TWS remains the source for live dashboard prices.
+
 ## Developer ID signing and notarization
 
 Apple distribution needs credentials belonging to the developer. Store notarization credentials in Keychain once:

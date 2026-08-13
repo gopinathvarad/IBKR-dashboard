@@ -21,7 +21,7 @@ fi
 mkdir -p "$MACOS_DIR" "$BACKEND_DIR" "$VENDOR_DIR" "$PYTHON_DIR"
 chmod -R u+w "$APP_DIR"
 cp "$PROJECT_DIR/desktop/Info.plist" "$CONTENTS_DIR/Info.plist"
-cp "$PROJECT_DIR/app.py" "$PROJECT_DIR/ib_bridge.py" "$PROJECT_DIR/index.html" "$BACKEND_DIR/"
+cp "$PROJECT_DIR/app.py" "$PROJECT_DIR/flex_service.py" "$PROJECT_DIR/ib_bridge.py" "$PROJECT_DIR/index.html" "$BACKEND_DIR/"
 
 if [[ -n "${SOURCE_SITE_PACKAGES:-}" ]]; then
   SITE_PACKAGES="$SOURCE_SITE_PACKAGES"

@@ -15,6 +15,7 @@ class ReadOnlyRoutesTest(unittest.TestCase):
         self.assertIn("/api/dashboard", paths)
         self.assertIn("/api/performance", paths)
         self.assertIn("/api/health", paths)
+        self.assertIn("/api/flex/portfolio", paths)
 
     def test_backend_contains_no_order_placement_call(self) -> None:
         source = (Path(__file__).parents[1] / "ib_bridge.py").read_text()
